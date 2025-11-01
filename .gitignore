@@ -1,0 +1,41 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Build
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Wildfly
+wildfly/
+standalone/data/
+standalone/log/
+standalone/tmp/
+standalone/deployments/*.war
+standalone/deployments/*.ear
+standalone/deployments/*.failed
+standalone/deployments/*.isdeploying
+standalone/deployments/*.pending
+
+# PostgreSQL data (si se usa local)
+pgdata/
+

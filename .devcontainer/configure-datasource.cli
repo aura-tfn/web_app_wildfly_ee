@@ -1,0 +1,27 @@
+# Script CLI para configurar el datasource PostgreSQL con JTA en Wildfly
+# Ejecutar con: /opt/wildfly/bin/jboss-cli.sh --connect --file=.devcontainer/configure-datasource.cli
+
+# Configurar driver PostgreSQL (si no existe)
+try
+    /subsystem=datasources/jdbc-driver=postgresql:read-resource
+catch
+    /subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
+end-try
+
+# Verificar si el datasource ya existe
+try
+    /subsystem=datasources/data-source=PostgreSQLDS:read-resource
+catch
+    # Configurar datasource JTA si no existe
+    batch
+    /subsystem=datasources/data-source=PostgreSQLDS:add(jndi-name=java:jboss/datasources/PostgreSQLDS,driver-name=postgresql,connection-url=jdbc:postgresql://localhost:5432/wildfly_db,user-name=wildfly_user,password=wildfly_pass,jta=true,enabled=true)
+    /subsystem=datasources/data-source=PostgreSQLDS:write-attribute(name=min-pool-size,value=5)
+    /subsystem=datasources/data-source=PostgreSQLDS:write-attribute(name=max-pool-size,value=20)
+    /subsystem=datasources/data-source=PostgreSQLDS:write-attribute(name=pool-prefill,value=true)
+    /subsystem=datasources/data-source=PostgreSQLDS:write-attribute(name=pool-use-strict-min,value=false)
+    run-batch
+end-try
+
+# Validar conexión
+/subsystem=datasources/data-source=PostgreSQLDS:test-connection-in-pool
+

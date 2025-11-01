@@ -1,0 +1,54 @@
+{
+  "name": "Wildfly EE Development Environment",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {},
+  "runArgs": [
+    "--privileged"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [
+    8080,
+    9990,
+    5432
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Wildfly HTTP",
+      "onAutoForward": "notify"
+    },
+    "9990": {
+      "label": "Wildfly Admin Console",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.java",
+        "vscjava.vscode-java-pack",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml",
+        "ms-python.python"
+      ],
+      "settings": {
+        "java.home": "/usr/lib/jvm/java-17-openjdk-amd64",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-17",
+            "path": "/usr/lib/jvm/java-17-openjdk-amd64"
+          }
+        ],
+        "maven.executable.path": "/opt/maven/bin/mvn"
+      }
+    }
+  }
+}
+
